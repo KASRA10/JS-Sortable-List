@@ -16,16 +16,20 @@ document.addEventListener("DOMContentLoaded", function () {
         "Bicycle",
         "Skate Board"
     ];
-    console.log(`${draggableList}\n${checkButton}\n${biggestVehicles}`);
 
     function CreateList() {
         var mainList = [...biggestVehicles];
 
-        mainList.forEach((vehicle, index) => {
-            const listItem = document.createElement("li");
+        mainList
+            .map(item => ({ value: item, sort: Math.random() }))
+            .sort((a, b) => a.sort - b.sort)
+            .map(item => item.value)
+            .forEach((vehicle, index) => {
 
-            listItem.setAttribute("data-index", index);
-            listItem.innerHTML = `
+                const listItem = document.createElement("li");
+
+                listItem.setAttribute("data-index", index);
+                listItem.innerHTML = `
                 <span class="number">${index + 1}</span>
                 <div class="draggable" draggable="true">
                     <p class="vehicle-type">${vehicle}</p>
@@ -33,10 +37,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
             `;
 
-            listedItems.push(listItem);
+                listedItems.push(listItem);
 
-            draggableList.appendChild(listItem);
-        });
+                draggableList.appendChild(listItem);
+            });
     }
 
     CreateList();
